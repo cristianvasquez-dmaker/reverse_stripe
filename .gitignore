@@ -1,0 +1,20 @@
+# Database
+requests.db
+requests.db-*
+
+# Bundler
+.bundle/
+vendor/bundle/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+/tmp/
