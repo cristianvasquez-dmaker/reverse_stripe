@@ -25,7 +25,7 @@ bundle install
 Forwards all requests to the target domain and records both request and response:
 
 ```bash
-TARGET_DOMAIN=https://api.stripe.com bundle exec rackup
+TARGET_DOMAIN=https://app.dealmaker-dev.com bundle exec rackup
 ```
 
 ### Record-Only Mode
