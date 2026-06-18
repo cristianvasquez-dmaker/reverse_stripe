@@ -55,7 +55,7 @@ class Request < Sequel::Model(:requests)
       method: http_method,  # Return as 'method' for API compatibility
       path: path,
       query_string: query_string,
-      full_path: full_path,
+      full_path: descriptive_path(full_path, body),
       response_status: response_status,
       created_at: created_at&.iso8601
     }
@@ -68,6 +68,13 @@ class Request < Sequel::Model(:requests)
     end
 
     hash
+  end
+
+  def descriptive_path(path, body)
+   return path if body.nil? || body == ''
+   "#{path} [#{JSON.parse(body)["type"]}]" 
+  rescue
+   path
   end
 
   # Create a request record from a Rack request
