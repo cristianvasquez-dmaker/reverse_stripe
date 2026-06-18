@@ -105,6 +105,16 @@ reverse_stripe/
 - **Hop-by-hop Headers**: Removed when forwarding (Connection, Transfer-Encoding, etc.)
 - **Database**: SQLite file `requests.db` created in the project directory
 - **UI**: Bootstrap 5 from CDN, vanilla JavaScript (no build step required)
+- If you want to replay request for a long period of time (may debuging purposes), maybe increasing the default tolerancce is useful:
+
+```ruby
+# on application/app/controllers/stripe/base_webhooks_controller.rb
+module Stripe
+  module Webhook
+    DEFAULT_TOLERANCE = 30_000
+  end
+end
+```
 
 ## License
 
